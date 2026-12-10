@@ -27,6 +27,7 @@ const avoidObserver = new IntersectionObserver(entries => {
 }, {rootMargin: '0px 0px 90px 0px'});
 avoidObserver.observe(document.querySelector('.final-cta'));
 avoidObserver.observe(document.querySelector('.footer'));
+avoidObserver.observe(document.querySelector('.club-section'));
 const privacyDialog = document.querySelector('.privacy-dialog');
 document.querySelector('.privacy-open').addEventListener('click', () => privacyDialog.showModal());
 document.querySelector('.privacy-close').addEventListener('click', () => privacyDialog.close());
