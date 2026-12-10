@@ -43,3 +43,38 @@ specialtiesToggle.addEventListener('click', () => {
   specialtiesToggle.textContent = expand ? 'Mostrar menos especialidades' : 'Ver as 12 especialidades';
   if (!expand) document.querySelector('#especialidades').scrollIntoView({behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'});
 });
+
+// Client-side professional directory search and area filters.
+const teamTools = document.querySelector('.team-tools');
+const teamSearch = document.querySelector('#team-search');
+const teamClear = document.querySelector('#team-search-clear');
+const teamFilters = [...document.querySelectorAll('[data-team-filter]')];
+const teamCards = [...document.querySelectorAll('[data-team-category]')];
+const teamCount = document.querySelector('#team-count');
+const teamEmpty = document.querySelector('.team-empty');
+let selectedTeamArea = 'all';
+const normalizeTeamSearch = value => value.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLocaleLowerCase('pt-BR').trim();
+function updateTeamDirectory() {
+  const query = normalizeTeamSearch(teamSearch.value);
+  let visibleCount = 0;
+  for (const card of teamCards) {
+    const areaMatches = selectedTeamArea === 'all' || card.dataset.teamCategory === selectedTeamArea;
+    const queryMatches = !query || normalizeTeamSearch(card.dataset.teamSearch).includes(query);
+    card.hidden = !(areaMatches && queryMatches);
+    if (!card.hidden) visibleCount += 1;
+  }
+  teamCount.textContent = `${visibleCount} ${visibleCount === 1 ? 'profissional' : 'profissionais'}${query || selectedTeamArea !== 'all' ? (visibleCount === 1 ? ' encontrado' : ' encontrados') : ''}`;
+  teamEmpty.hidden = visibleCount !== 0;
+  teamClear.hidden = teamSearch.value.length === 0;
+}
+teamTools.hidden = false;
+teamSearch.addEventListener('input', updateTeamDirectory);
+teamClear.addEventListener('click', () => { teamSearch.value = ''; updateTeamDirectory(); teamSearch.focus(); });
+for (const filter of teamFilters) {
+  filter.addEventListener('click', () => {
+    selectedTeamArea = filter.dataset.teamFilter;
+    teamFilters.forEach(button => button.setAttribute('aria-pressed', String(button === filter)));
+    updateTeamDirectory();
+  });
+}
+updateTeamDirectory();
