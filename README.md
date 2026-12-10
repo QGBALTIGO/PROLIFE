@@ -24,6 +24,6 @@ Publique o conteúdo da raiz em uma hospedagem estática. Os caminhos relativos 
 
 ## Conteúdo e validação
 
-Logo oficial limpa obtida no Linktree da ProLife. Endereço, serviços, nomes e preços foram fornecidos pelo solicitante. Agendamentos direcionam ao WhatsApp da clínica; o atendimento da loja é identificado separadamente.
+Três versões PNG transparentes da marca fornecidas pelo solicitante: nome, ícone e logo completa. Endereço, serviços, nomes e preços foram fornecidos pelo solicitante. Agendamentos direcionam ao WhatsApp da clínica; o atendimento da loja é identificado separadamente.
 
 Layout verificado nas larguras de 360, 390, 768, 1024, 1280 e 1440 pixels, sem rolagem horizontal. Menu, especialidades, FAQ, privacidade e carregamento do mapa verificados no navegador.
